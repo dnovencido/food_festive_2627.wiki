@@ -4,7 +4,7 @@ This page documents how users create an account and log in to the Food Festive a
 
 Before testing the authentication process:
 
-1. Start the Docker services by following the project setup instructions in [`Readme.md`](Readme.md).
+1. Start the Docker services by following the project setup instructions in [`Project Setup.md`](Project Setup.md).
 2. Confirm that the PHP/Apache service and MySQL service are running.
 3. Open the application in a browser using the configured application URL. The project routes use the `/employee` base path.
 
