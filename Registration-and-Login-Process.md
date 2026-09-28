@@ -1,5 +1,3 @@
-# Registration and Login Process
-
 This page documents how users create an account and log in to the Food Festive application.
 
 ## Prerequisites
@@ -315,7 +313,3 @@ Use this checklist when verifying the feature:
 - Session initialization is handled by `src/session.php`.
 - Access protection is handled by `src/require_login.php`.
 - The authentication flow uses the `users` database table with `id`, `name`, `email`, `password`, and `created_at` fields.
-
-> **Maintenance note:** Before deploying, review the registration model's database-error handling. The current `save_registration()` function exits before returning the newly created user, which can prevent the success redirect from completing. The error output should be handled without terminating the function on a successful insert.
-
-> **Security note:** The current implementation uses `md5(md5($id . $password))` for password storage. For production use, replace this with PHP's `password_hash()` and `password_verify()` functions.
