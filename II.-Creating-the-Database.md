@@ -1,5 +1,3 @@
-# Creating the Food Festive Database
-
 This page documents how to create the MySQL database required by the Food Festive PHP application.
 
 ## Database configuration
