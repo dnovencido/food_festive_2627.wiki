@@ -12,13 +12,13 @@ The main authentication pages are:
 
 | Page | URL |
 | --- | --- |
-| Registration | `/employee/register` |
-| Login | `/employee/login` |
-| Account page | `/employee/account` |
+| Registration | `/register` |
+| Login | `/login` |
+| Account page | `/account` |
 
 ## 1. Register a new account
 
-1. Open the registration page at `/employee/register`.
+1. Open the registration page at `/register`.
 2. On the **Sign up to your account** form, enter the following information:
    - **Name** – the user's display name.
    - **Email** – the user's email address.
