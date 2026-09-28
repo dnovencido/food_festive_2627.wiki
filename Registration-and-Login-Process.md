@@ -33,7 +33,7 @@ The main authentication pages are:
    - The email address must not already belong to an existing account.
 5. If validation fails, an error message is displayed on the registration page. Correct the information and submit the form again.
 6. If the email already exists, the application displays **Email address already exist.** Use a different email address or log in with the existing account.
-7. If registration succeeds, the application stores the new user record, creates a session containing the user's ID and name, and redirects the user to `/employee/account`.
+7. If registration succeeds, the application stores the new user record, creates a session containing the user's ID and name, and redirects the user to `/account`.
 8. The account page displays a welcome message using the registered name.
 
 ### Registration form
@@ -149,13 +149,13 @@ if ($conn->query($query)) {
 
 ## 2. Log in to an existing account
 
-1. Open the login page at `/employee/login`.
+1. Open the login page at `/login`.
 2. Enter the email address associated with the account.
 3. Enter the account password.
 4. Select **Login**.
 5. The application validates that both fields are filled in.
 6. The application looks up the account using the submitted email address and checks the password against the stored password value.
-7. If the credentials are correct, the application creates a session containing the user's ID and name, then redirects to `/employee/account`.
+7. If the credentials are correct, the application creates a session containing the user's ID and name, then redirects to `/account`.
 8. The navigation displays the signed-in user's name. Pages protected by the login check, such as the account and dishes pages, can now be accessed.
 
 ### Login form
