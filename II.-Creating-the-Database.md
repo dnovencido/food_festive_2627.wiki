@@ -115,7 +115,3 @@ After creating the database, verify that:
 - The table contains the five required columns.
 - The email column has a unique constraint.
 - The PHP application can connect without displaying `Connection failed`.
-
-## Security note
-
-The current development Docker configuration uses the MySQL root account with the password `root`. Use a separate database user and a strong password for production. The current application also uses MD5-based password storage; production deployments should use PHP's `password_hash()` and `password_verify()` functions instead.
