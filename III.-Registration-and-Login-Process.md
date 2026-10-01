@@ -6,7 +6,7 @@ Before testing the authentication process:
 
 1. Start the Docker services by following the project setup instructions in [Project Setup](Project-Setup).
 2. Confirm that the PHP/Apache service and MySQL service are running.
-3. Open the application in a browser using the configured application URL. The project routes use the `/employee` base path.
+3. Open the application in a browser using the configured application URL.
 
 The main authentication pages are:
 
@@ -122,7 +122,7 @@ if (!empty($user)) {
     $_SESSION['id'] = $user['id'];
     $_SESSION['name'] = $user['name'];
 
-    header("Location: /employee/account");
+    header("Location: /account");
 }
 ```
 
