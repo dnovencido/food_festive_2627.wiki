@@ -1,4 +1,3 @@
-#
 This page documents the dish management features implemented in the Food Festive PHP application.
 
 ## Feature overview
