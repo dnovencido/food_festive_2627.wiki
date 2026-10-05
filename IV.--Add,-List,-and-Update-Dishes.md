@@ -1,3 +1,5 @@
+# Add, List, and Update Dishes
+
 This page documents the dish management features implemented in the Food Festive PHP application.
 
 ## Feature overview
@@ -25,7 +27,14 @@ if (!isset($_SESSION['id'])) {
 }
 ```
 
-## Database structure
+## Prerequisite: Database structure
+
+Before using the add, list, or update features, make sure that:
+
+- The `db_food_festive` database has been created.
+- The `users` table has been created.
+- The `dishes` table has been created using the SQL structure below.
+- The PHP application can connect to the MySQL container through `mysql_db`.
 
 The dish model reads and writes the `dishes` table and connects each dish to its creator through `user_id`.
 
