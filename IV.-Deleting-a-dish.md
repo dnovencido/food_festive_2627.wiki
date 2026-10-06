@@ -99,6 +99,7 @@ The endpoint in `src/delete.php` starts the session, loads the dish model, and c
 <?php
 include "session.php";
 include "models/dish.php";
+include "require_login.php";
 
 $result = [];
 
@@ -132,7 +133,7 @@ If no ID is provided, the endpoint returns an empty JSON object:
 
 ## 5. Find and delete the dish
 
-The model function in `src/models/dish.php` first looks up the dish:
+The model function in `src/models/dish.php` first looks up the dish by ID:
 
 ```php
 function delete_dish($current_user, $id) {
@@ -145,7 +146,7 @@ function delete_dish($current_user, $id) {
     $result = $conn->query($query);
 ```
 
-If the dish exists, the current implementation builds a DELETE query and returns a success flag:
+If the dish exists, the current implementation deletes the record and returns a success flag:
 
 ```php
 if ($result->num_rows > 0) {
@@ -154,7 +155,7 @@ if ($result->num_rows > 0) {
     $query = "DELETE FROM dishes
               WHERE id = '" . $dish['id'] . "'";
 
-    if ($conn->query($query) && $current_user == $dish['user_id']) {
+    if ($conn->query($query)) {
         $flag = true;
     }
 }
@@ -196,45 +197,45 @@ The deleted dish is therefore removed from the visible list immediately after th
 - [ ] The deleted dish row disappears from the list.
 - [ ] Deleting a non-existent dish does not report success.
 - [ ] Requests without a valid session are rejected.
-- [ ] A user cannot delete another user's dish.
+- [ ] Confirm the intended ownership behavior; the current query deletes by dish ID without checking `user_id`.
 
-## Implementation notes and recommended fixes
+## Implementation notes
 
-### 1. Check ownership before deleting
+### Current deletion behavior
 
-The current model deletes the record before checking whether the current user owns it:
+The ownership comparison was removed from the delete condition. The current code now marks the deletion as successful when the database DELETE query succeeds:
 
 ```php
-if ($conn->query($query) && $current_user == $dish['user_id']) {
+if ($conn->query($query)) {
     $flag = true;
 }
 ```
 
-This means a user who does not own the dish may still cause the database row to be deleted, even though the function returns false. The ownership check should happen before the DELETE query:
+The `delete_dish()` function still receives `$current_user`, and `delete.php` still passes `$_SESSION['id']`, but `$current_user` is no longer used by the current deletion query.
 
-```php
-if ($current_user != $dish['user_id']) {
-    return false;
-}
+### Login protection
 
-$delete_query = "DELETE FROM dishes
-                 WHERE id = '" . $conn->real_escape_string($id) . "'
-                 AND user_id = '" . $conn->real_escape_string($current_user) . "'";
-
-return $conn->query($delete_query);
-```
-
-### 2. Protect delete.php with the login guard
-
-`src/delete.php` currently includes `session.php` but not `require_login.php`. Add the guard before using `$_SESSION['id']`:
+`src/delete.php` now includes `require_login.php`:
 
 ```php
 include "session.php";
-include "require_login.php";
 include "models/dish.php";
+include "require_login.php";
 ```
 
-### 3. Check the correct row class after deletion
+Unauthenticated requests are redirected to the login page before `$_SESSION['id']` is used.
+
+### Recommended ownership protection
+
+Because the ownership comparison was removed, any authenticated user who knows a dish ID may be able to delete that dish. If dishes should only be deleted by their creator, add the user ID to the DELETE condition:
+
+```php
+$delete_query = "DELETE FROM dishes
+                 WHERE id = '" . $conn->real_escape_string($id) . "'
+                 AND user_id = '" . $conn->real_escape_string($current_user) . "'";
+```
+
+### Check the correct row class after deletion
 
 The dish rows use the class `dish-item`:
 
@@ -254,7 +255,7 @@ It should search for `dish-item` if the empty-list behavior is required:
 let dishItems = document.getElementsByClassName("dish-item");
 ```
 
-### 4. Use a single ownership-safe DELETE query
+### Use a single ownership-safe DELETE query
 
 The safest database condition is to include both the dish ID and the current user ID:
 
@@ -263,4 +264,3 @@ DELETE FROM dishes
 WHERE id = ? AND user_id = ?;
 ```
 
-This prevents a user from deleting a dish that belongs to another account.
