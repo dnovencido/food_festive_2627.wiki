@@ -222,18 +222,7 @@ include "session.php";
 include "models/dish.php";
 include "require_login.php";
 ```
-
 Unauthenticated requests are redirected to the login page before `$_SESSION['id']` is used.
-
-### Recommended ownership protection
-
-Because the ownership comparison was removed, any authenticated user who knows a dish ID may be able to delete that dish. If dishes should only be deleted by their creator, add the user ID to the DELETE condition:
-
-```php
-$delete_query = "DELETE FROM dishes
-                 WHERE id = '" . $conn->real_escape_string($id) . "'
-                 AND user_id = '" . $conn->real_escape_string($current_user) . "'";
-```
 
 ### Check the correct row class after deletion
 
@@ -253,14 +242,5 @@ It should search for `dish-item` if the empty-list behavior is required:
 
 ```javascript
 let dishItems = document.getElementsByClassName("dish-item");
-```
-
-### Use a single ownership-safe DELETE query
-
-The safest database condition is to include both the dish ID and the current user ID:
-
-```sql
-DELETE FROM dishes
-WHERE id = ? AND user_id = ?;
 ```
 
